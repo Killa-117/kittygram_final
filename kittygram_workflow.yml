@@ -7,7 +7,7 @@ on:
 
 jobs:
   backend-tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Получить код репозитория
@@ -34,7 +34,7 @@ jobs:
         run: python manage.py test
 
   frontend-tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Получить код репозитория
@@ -58,7 +58,7 @@ jobs:
           CI: "true"
 
   publish-images:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs:
       - backend-tests
       - frontend-tests
@@ -101,7 +101,7 @@ jobs:
           tags: ${{ secrets.DOCKER_USERNAME }}/kittygram_gateway:latest
 
   telegram-notification:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: publish-images
 
     steps:
